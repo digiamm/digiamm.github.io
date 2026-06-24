@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="data.js"></script>
+</helmet>
+<aside style="box-sizing:border-box; width:100%; padding:48px 40px; font-family:'Inter',sans-serif; display:flex; flex-direction:column; gap:30px;">
+
+  <a href="index.html" style="display:block; width:96px; height:96px; border-radius:8px; overflow:hidden; border:1px solid #E7EAEF; box-shadow:0 6px 22px rgba(20,24,29,0.08);">
+    <img src="{{ photo }}" alt="{{ name }}" style="width:100%; height:100%; object-fit:cover; display:block;">
+  </a>
+
+  <div>
+    <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:#0D9488; margin-bottom:10px;">Robotic Perception</div>
+    <a href="index.html" style="text-decoration:none;">
+      <h1 style="margin:0; font-family:'Sora',sans-serif; font-weight:700; font-size:26px; line-height:1.1; color:#16181D; letter-spacing:-0.01em;">{{ name }}</h1>
+    </a>
+    <div style="margin-top:10px; font-size:14px; color:#16181D; font-weight:500;">{{ role }}</div>
+    <div style="margin-top:2px; font-size:14px; color:#5C6573;">{{ affiliation }}</div>
+  </div>
+
+  <nav style="display:flex; flex-direction:column; gap:2px; border-top:1px solid #E7EAEF; border-bottom:1px solid #E7EAEF; padding:18px 0;">
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="3">
+      <a href="{{ n.href }}" style="display:flex; align-items:center; gap:12px; padding:9px 0; text-decoration:none; font-family:'Sora',sans-serif; font-weight:600; font-size:15px; color:{{ n.linkColor }};" style-hover="color:#0D9488;">
+        <span style="width:7px; height:7px; border-radius:50%; background:{{ n.dotColor }}; flex:0 0 auto;"></span>
+        {{ n.label }}
+      </a>
+    </sc-for>
+  </nav>
+
+  <div style="display:flex; flex-wrap:wrap; gap:8px 18px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.04em;">
+    <sc-for list="{{ links }}" as="l" hint-placeholder-count="4">
+      <a href="{{ l.url }}" target="_blank" rel="noopener" style="text-decoration:none; color:#5C6573; text-transform:uppercase;" style-hover="color:#0D9488;">{{ l.label }}</a>
+    </sc-for>
+  </div>
+
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:300,&quot;height&quot;:640},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;publications&quot;,&quot;teaching&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { p: null };
+  componentDidMount() {
+    const tick = () => {
+      if (window.SITE) this.setState({ p: window.SITE.profile });
+      else setTimeout(tick, 20);
+    };
+    tick();
+  }
+  renderVals() {
+    const active = this.props.active || 'home';
+    const p = this.state.p || { links: [] };
+    const nav = [
+      { label: 'Home', href: 'index.html', key: 'home' },
+      { label: 'Publications', href: 'publications.html', key: 'publications' },
+      { label: 'Teaching', href: 'teaching.html', key: 'teaching' },
+    ].map(n => ({
+      ...n,
+      linkColor: n.key === active ? '#16181D' : '#5C6573',
+      dotColor: n.key === active ? '#0D9488' : 'transparent',
+    }));
+    return {
+      name: p.name, role: p.role, affiliation: p.affiliation, photo: p.photo,
+      links: p.links || [], nav,
+    };
+  }
+}
+</script>
+</body>
+</html>
