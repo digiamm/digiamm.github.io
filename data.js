@@ -134,10 +134,10 @@ window.SITE = {
 
   // ---- Teaching (newest first) ---------------------------------------------
   teaching: [
-    { title: "Spatial AI", year: "2026", level: "MSc in Artificial Intelligence and Robotics, Sapienza",
-      role: "Lectures", site: "#", isNew: true, term: "1st semester · AA 26/27" },
+    { title: "Foundations of Spatial AI", year: "2026", level: "MSc in Artificial Intelligence and Robotics, Sapienza",
+      role: "Lectures", site: "https://rvp-group.github.io/sai-teaching/", isNew: true, term: "1st semester · AA 26/27" },
     { title: "Networking (Reti di Calcolatori)", year: "2026", level: "BSc in Engineering in Computer Science, Sapienza",
-      role: "Lectures, ~100 students", site: "https://sites.google.com/diag.uniroma1.it/soreca", isNew: true, term: "2nd semester · AA 26/27" },
+      role: "Lectures, ~100 students", site: "https://sites.google.com/diag.uniroma1.it/soreca/home", isNew: true, term: "1st semester · AA 26/27" },
     { title: "Networking (Reti di Calcolatori)", year: "2025", level: "BSc in Engineering in Computer Science, Sapienza",
       role: "Lectures, ~100 students", site: "https://sites.google.com/diag.uniroma1.it/soreca" },
     { title: "Software Design (Progettazione del Software)", year: "2025", level: "BSc in Engineering in Computer Science, Sapienza",
