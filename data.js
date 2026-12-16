@@ -34,7 +34,7 @@ window.SITE = {
 
   researchAreas: [
     "Spatial AI", "geometric foundation models", "probabilistic state estimation",
-    "distributed inference", "Gaussian scene representations", "world models", "embodied perception",
+    "distributed inference", "scene representations", "world models", "embodied perception",
   ],
 
   // ---- Venture spotlight ---------------------------------------------------
